@@ -1,0 +1,13 @@
+
+2. Ajusta la regla en JDownloader (Empaquetador)
+
+1. En Opciones → Empaquetador, abre tu regla Renombrar desde AnimeAV.
+2. Marca Fuente(s) URL → contiene → escribe:
+.*jd_name=([^&#]+).*
+(Recuerda tener pulsado el icono .* de Expresión regular a la derecha).
+3. En ... entonces establecer:
+	• Nombre del Archivo: <jd:source:1>.<jd:orgfiletype>
+	• Nombre del paquete: <jd:source:1>
+4. Pulsa Guardar.
+(Nota: Si en JDownloader el archivo aparece con signos + en lugar de espacios, como Chii+Fuyo+-+Episodio+6.mp4, en content.js cambia urlObj.searchParams.set("jd_name", tituloActual); por const sep = urlObj.search ? "&" : "?"; enlace.href = urlObj.origin + urlObj.pathname + urlObj.search + sep + "jd_name=" + encodeURIComponent(tituloActual) + urlObj.hash; para que use %20 y JDownloader lo convierta en espacios normales).
+Tras actualizar content.js (y recargar la extensión + F5 en la página), ¿ya captura JDownloader el enlace con el nombre Chii Fuyo - Episodio 6.mp4?

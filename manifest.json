@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "AnimeAV1 JDownloader Renamer",
+  "version": "1.2.0",
+  "description": "Añade el título del anime y episodio a los enlaces de descarga en AnimeAV1.",
+  "permissions": ["storage"],
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "all_frames": true,
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
